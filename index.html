@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edu-Mafia: ภารกิจกู้อนาคต</title>
+    <!-- Google Fonts for futuristic and clean design -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="cyber-theme">
+    <div class="stars-overlay"></div>
+    <div class="scanlines"></div>
+
+    <div class="container">
+        <!-- 1. START SCREEN -->
+        <section id="start-screen" class="screen active">
+            <header class="game-header">
+                <div class="logo-glitch" data-text="EDU-MAFIA">EDU-MAFIA</div>
+                <p class="subtitle">ภารกิจกู้อนาคต: ถอดรหัสคำอ้อมสืบสปาย & ตอบคำถามความรู้</p>
+            </header>
+
+            <div class="glass-card start-panel">
+                <!-- Lobby Type Selection -->
+                <div class="lobby-selector-wrapper">
+                    <label class="section-label"><span class="neon-text-blue">🎮</span> เลือกรูปแบบเครื่องเล่น:</label>
+                    <div class="lobby-toggle-grid">
+                        <div class="lobby-toggle-card active" data-lobby="single">
+                            <h4>เล่นคนเดียวกับบอท (Single)</h4>
+                            <p>จำลองห้องแลกเปลี่ยนอภิปรายกับบอท AI 4 คน</p>
+                        </div>
+                        <div class="lobby-toggle-card" data-lobby="local">
+                            <h4>สลับกันเล่นเครื่องเดียว (Local Room)</h4>
+                            <p>ผลัดกันถือเครื่องเขียนคำใบ้อ้อม 3-5 คน</p>
+                        </div>
+                        <div class="lobby-toggle-card" data-lobby="online">
+                            <h4>เล่นห้องกลุ่มออนไลน์ (LAN Room)</h4>
+                            <p>ผู้เรียนเข้ามาร่วมสนุกข้ามอุปกรณ์กันในวง LAN</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Mode Selection -->
+                <div class="mode-selector-wrapper">
+                    <label class="section-label"><span class="neon-text-green">🎯</span> เลือกโหมดความท้าทาย:</label>
+                    <div class="mode-toggle-grid">
+                        <div class="mode-toggle-btn active" data-mode="trivia">ตอบคำถามวิชาการ (Trivia)</div>
+                        <div class="mode-toggle-btn" data-mode="spy">ทายภาพคำคล้ายสปาย (Easy Word)</div>
+                    </div>
+                </div>
+
+                <!-- Single Player Name Input -->
+                <div id="single-player-setup" class="form-group">
+                    <label for="player-name"><span class="neon-text-blue">⚡</span> ชื่อผู้บัญชาการรักษาการ:</label>
+                    <input type="text" id="player-name" placeholder="ระบุชื่อรหัสของคุณ..." value="ผู้บัญชาการเดลต้า" maxlength="15">
+                </div>
+
+                <!-- Local Multiplayer Setup Form -->
+                <div id="local-lobby-setup" class="local-lobby-box hidden">
+                    <div class="room-code-display neon-text-amber font-accent">รหัสห้องสลับเครื่อง: <span id="lobby-room-code">ROOM-281</span></div>
+                    <label><span class="neon-text-blue">👥</span> รายชื่อเพื่อนร่วมเรียน (3 - 5 คน):</label>
+                    <div id="player-names-inputs" class="names-grid">
+                        <div class="name-input-row"><input type="text" class="local-player-name" placeholder="ชื่อคนที่ 1" value="มานี"></div>
+                        <div class="name-input-row"><input type="text" class="local-player-name" placeholder="ชื่อคนที่ 2" value="ชูใจ"></div>
+                        <div class="name-input-row"><input type="text" class="local-player-name" placeholder="ชื่อคนที่ 3" value="ปิติ"></div>
+                    </div>
+                    <div class="lobby-actions">
+                        <button type="button" id="btn-add-player" class="cyber-btn small gold">➕ เพิ่มคน</button>
+                        <button type="button" id="btn-remove-player" class="cyber-btn small red">➖ ลดคน</button>
+                    </div>
+                </div>
+
+                <!-- Online Multiplayer Setup Form -->
+                <div id="online-lobby-setup" class="local-lobby-box hidden">
+                    <div class="online-options-toggle">
+                        <button type="button" id="btn-toggle-host" class="cyber-btn small gold">👑 เป็นผู้เปิดห้องเรียน (Host)</button>
+                        <button type="button" id="btn-toggle-join" class="cyber-btn small gray">🚪 เป็นผู้ขอเข้าร่วม (Join)</button>
+                    </div>
+
+                    <!-- Host setup -->
+                    <div id="host-setup-panel" class="margin-top-md">
+                        <div class="form-group">
+                            <label for="online-host-name"><span class="neon-text-blue">⚡</span> ชื่อผู้สร้างห้องศึกษา:</label>
+                            <input type="text" id="online-host-name" value="ครูสมศักดิ์" maxlength="15">
+                        </div>
+                        <button type="button" id="btn-create-online-room" class="cyber-btn primary">
+                            <span>จัดเตรียมเปิดห้องออนไลน์</span>
+                        </button>
+                    </div>
+
+                    <!-- Join setup -->
+                    <div id="join-setup-panel" class="margin-top-md hidden">
+                        <div class="form-group">
+                            <label for="online-join-name"><span class="neon-text-blue">⚡</span> ระบุชื่อเล่นของคุณ:</label>
+                            <input type="text" id="online-join-name" value="นักเรียนบอย" maxlength="15">
+                        </div>
+                        <div class="form-group">
+                            <label for="online-join-code"><span class="neon-text-amber">🔑</span> ระบุรหัสห้องของเพื่อน (7 หลัก):</label>
+                            <input type="text" id="online-join-code" placeholder="เช่น ROOM-238" maxlength="8">
+                        </div>
+                        <button type="button" id="btn-join-online-room" class="cyber-btn primary">
+                            <span>ขอเชื่อมต่อเข้าร่วมห้อง</span>
+                        </button>
+                    </div>
+
+                    <!-- Waiting Room lobby -->
+                    <div id="online-lobby-wait" class="margin-top-md hidden">
+                        <div class="room-code-display neon-text-green font-accent">รหัสห้องศึกษา: <span id="online-room-code-val">ROOM-000</span></div>
+                        
+                        <div class="ip-help-info" id="ip-address-tip">
+                            💡 สำหรับเพื่อนเครื่องอื่น ให้พิมพ์ URL เพื่อเปิดหน้าเว็บบราวเซอร์นี้:<br>
+                            <span id="lan-ip-display" class="neon-text-blue">http://[IP-เครื่องโฮสต์]:8088/index.html</span>
+                        </div>
+
+                        <label><span class="neon-text-blue">👥</span> รายชื่อนักเรียนในห้องคลาวด์ (<span id="online-player-count">0</span>/5 คน):</label>
+                        <div id="online-lobby-players" class="names-grid">
+                            <!-- Dynamic online players grid -->
+                        </div>
+
+                        <button type="button" id="btn-start-online-game" class="cyber-btn green hidden">
+                            <span>เริ่มปฏิบัติภารกิจออนไลน์ (โฮสต์)</span>
+                        </button>
+                        <div id="online-wait-msg" class="wait-msg-pulse">กำลังรอให้เพื่อนร่วมชั้นครบ 3 คน และโฮสต์กดปุ่มเพื่อเริ่มเกม...</div>
+                    </div>
+                </div>
+
+                <!-- Avatar Selection (Visible for Singleplayer or Online player settings) -->
+                <div id="avatar-selection-wrapper" class="avatar-selection-wrapper">
+                    <label><span class="neon-text-blue">👤</span> เลือกอวาตาร์จำลองของคุณ:</label>
+                    <div class="avatar-grid">
+                        <div class="avatar-option active" data-avatar="👨‍🚀">
+                            <span class="avatar-icon">👨‍🚀</span>
+                            <span class="avatar-label">แอนดรอยด์</span>
+                        </div>
+                        <div class="avatar-option" data-avatar="🕵️">
+                            <span class="avatar-icon">🕵️</span>
+                            <span class="avatar-label">สายลับ</span>
+                        </div>
+                        <div class="avatar-option" data-avatar="👩‍💻">
+                            <span class="avatar-icon">👩‍💻</span>
+                            <span class="avatar-label">เมทริกซ์</span>
+                        </div>
+                        <div class="avatar-option" data-avatar="🤖">
+                            <span class="avatar-icon">🤖</span>
+                            <span class="avatar-label">เอไอคอร์</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scenarios grids (Toggled based on Game Mode) -->
+                <div id="trivia-selection-container" class="subject-selection-wrapper">
+                    <label><span class="neon-text-amber">📖</span> เลือกวิชาภารกิจหลัก:</label>
+                    <div class="subject-grid">
+                        <div class="subject-card active" data-subject="history">
+                            <span class="subject-icon">📜</span>
+                            <div class="subject-info">
+                                <h3>วิชาประวัติศาสตร์</h3>
+                                <p>กู้คืนบันทึกโบราณ รัตนโกสินทร์</p>
+                            </div>
+                        </div>
+                        <div class="subject-card" data-subject="science">
+                            <span class="subject-icon">🔬</span>
+                            <div class="subject-info">
+                                <h3>วิชาวิทยาศาสตร์</h3>
+                                <p>รักษาผู้ป่วยปริศนาและเชื้อราระบาด</p>
+                            </div>
+                        </div>
+                        <div class="subject-card" data-subject="english">
+                            <span class="subject-icon">🔤</span>
+                            <div class="subject-info">
+                                <h3>วิชาภาษาอังกฤษ</h3>
+                                <p>แกะรอยและวิเคราะห์ไวยากรณ์</p>
+                            </div>
+                        </div>
+                        <div class="subject-card" data-subject="mathematics">
+                            <span class="subject-icon">🧮</span>
+                            <div class="subject-info">
+                                <h3>วิชาคณิตศาสตร์</h3>
+                                <p>ถอดรหัสสมการและลำดับตัวเลขลับ</p>
+                            </div>
+                        </div>
+                        <div class="subject-card" data-subject="social">
+                            <span class="subject-icon">⚖️</span>
+                            <div class="subject-info">
+                                <h3>วิชาสังคมศึกษา</h3>
+                                <p>กู้ระบบรัฐธรรมนูญและสิทธิพลเมือง</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="spy-selection-container" class="subject-selection-wrapper hidden">
+                    <label><span class="neon-text-amber">🍎</span> เลือกหมวดทายภาพคำคล้ายสปาย (Easy):</label>
+                    <div class="subject-grid">
+                        <div class="subject-card active" data-subject="supplies">
+                            <span class="subject-icon">✏️</span>
+                            <div class="subject-info">
+                                <h3>อุปกรณ์การเรียน</h3>
+                                <p>ทายภาพวิเคราะห์สิ่งของเครื่องเขียน</p>
+                            </div>
+                        </div>
+                        <div class="subject-card" data-subject="appliances">
+                            <span class="subject-icon">🔌</span>
+                            <div class="subject-info">
+                                <h3>เครื่องใช้ไฟฟ้า</h3>
+                                <p>ทายภาพสิ่งของอำนวยความสะดวก</p>
+                            </div>
+                        </div>
+                        <div class="subject-card" data-subject="animals">
+                            <span class="subject-icon">🦁</span>
+                            <div class="subject-info">
+                                <h3>สัตว์โลกน่ารัก</h3>
+                                <p>เปรียบเทียบสิ่งมีชีวิตสัตว์สัตว์เลี่ยมต่างๆ</p>
+                            </div>
+                        </div>
+                        <div class="subject-card" data-subject="thai_food">
+                            <span class="subject-icon">🍜</span>
+                            <div class="subject-info">
+                                <h3>อาหารไทย</h3>
+                                <p>ทายเมนูอร่อยและอธิบายอ้อมๆ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit assign role (hides when Online room config is active, since Online config has its own buttons) -->
+                <button id="btn-assign-role" class="cyber-btn primary">
+                    <span class="btn-text">สร้างเครื่องสุ่มแจกบทบาท</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. ROLE REVEAL / PASS MACHINE SCREEN -->
+        <section id="role-reveal-screen" class="screen">
+            <div class="glass-card role-panel">
+                <!-- Local Multiplayer Pass Prompt -->
+                <div id="local-pass-device-prompt" class="pass-prompt-box hidden">
+                    <h2 class="neon-text-amber">🔒 การส่งต่ออุปกรณ์ลับ</h2>
+                    <p class="pass-msg">กรุณาส่งเครื่องต่อให้: <span id="pass-player-name" class="highlight-name">นักเรียน B</span></p>
+                    <div class="warning-tag">⚠️ กรุณาอย่าเปิดเผยหน้าจอนี้แก่ผู้อื่น</div>
+                    <button id="btn-local-reveal-secret" class="cyber-btn primary">
+                        <span>ฉันพร้อมถอดรหัสความลับแล้ว</span>
+                    </button>
+                </div>
+
+                <!-- Scanner loading animation -->
+                <div id="role-scanner-box" class="role-scanner">
+                    <div class="scan-bar"></div>
+                    <h2 class="scanner-title">กำลังประมวลผลคำศัพท์และบทบาทความปลอดภัย...</h2>
+                </div>
+
+                <!-- Secret Reveal Card Content -->
+                <div id="role-reveal-card" class="role-reveal-content hidden">
+                    <div class="role-badge-wrapper">
+                        <div id="role-icon" class="role-big-icon">🕵️</div>
+                        <div id="role-team-tag" class="team-tag learner">ฝ่ายผู้เรียนรู้</div>
+                    </div>
+                    
+                    <h1 id="role-name" class="role-title">นักสืบประวัติศาสตร์</h1>
+                    
+                    <!-- Easy Spy word Image Container -->
+                    <div id="easy-mode-image-container" class="easy-image-card hidden">
+                        <div id="easy-item-illustration" class="easy-illustration">🍎</div>
+                        <div class="item-cat-label">หมวดหมู่: <span id="easy-item-category">ผลไม้</span></div>
+                    </div>
+
+                    <div class="role-desc-card">
+                        <p id="role-description">มีข้อมูลคำถามไทม์ไลน์ที่ถูกต้อง</p>
+                    </div>
+
+                    <!-- Secret Word display (Specific to Easy Spy mode) -->
+                    <div id="easy-secret-word-box" class="easy-word-box hidden">
+                        <h3>🔑 คำศัพท์ลับสุดยอดของคุณ:</h3>
+                        <div id="easy-secret-word" class="neon-text-green font-accent word-text-reveal">แตงโม</div>
+                        <p class="word-warning-msg">**จดจำคำนี้ไว้ให้ดี และพิมพ์อธิบายความหมายอ้อมๆ ในช่วงถัดไป</p>
+                    </div>
+
+                    <div id="role-power-card" class="role-power-card">
+                        <h3>⚡ พลังความรู้เฉพาะตัว:</h3>
+                        <p id="role-power-text">เห็นคำใบ้ไทม์ไลน์ของเหตุการณ์จริง</p>
+                    </div>
+
+                    <!-- Wait message for Online sync -->
+                    <div id="online-reveal-wait-msg" class="wait-msg-pulse hidden">
+                        🔒 ยืนยันความพร้อมแล้ว! กำลังรอให้นักเรียนทุกคนตรวจดูบทบาทเสร็จสิ้น...
+                    </div>
+
+                    <button id="btn-start-game" class="cyber-btn green">
+                        <span class="btn-text">ดำเนินการต่อ</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. MAIN GAME SCREEN -->
+        <section id="game-screen" class="screen">
+            <!-- Dashboard Info -->
+            <div class="game-dashboard glass-card">
+                <div class="dash-item role-indicator">
+                    <div class="dash-label">บทบาท / ตัวคุณ</div>
+                    <div id="dash-role-val" class="dash-val font-accent neon-text-blue">นักสืบ</div>
+                </div>
+                <div class="dash-item phase-indicator">
+                    <div class="dash-label">สถานะระบบ</div>
+                    <div id="dash-phase-val" class="dash-val font-accent text-pulse">ทำภารกิจ</div>
+                </div>
+                <div class="dash-item timer-indicator">
+                    <div class="dash-label">เวลาประเมิน <span id="dash-timer-val" class="timer-text neon-text-amber">00:30</span></div>
+                    <div class="timer-progress-track">
+                        <div id="timer-progress-bar" class="timer-progress-fill" style="width:100%"></div>
+                    </div>
+                </div>
+                <div class="dash-item team-score-indicator">
+                    <div class="dash-label">ระดับเสถียรภาพกลุ่ม</div>
+                    <div id="dash-score-val" class="dash-val font-accent">100 XP</div>
+                </div>
+            </div>
+
+            <!-- Main Layout Splitter -->
+            <div class="game-layout">
+                <!-- Left: Quest / Local Clue Entry / Voting Board -->
+                <div class="main-content-panel glass-card">
+                    
+                    <!-- LOCAL MULTIPLAYER INPUT FORM (PASS & PLAY DESCRIPTION) -->
+                    <div id="local-desc-entry-panel" class="phase-panel">
+                        <div class="local-panel-header">
+                            <span class="neon-text-amber font-accent">🔒 ลำดับคีย์ข้อมูลคำใบ้ส่วนบุคคล</span>
+                            <h2 id="local-desc-player-prompt">ตาของ: นักเรียน A</h2>
+                            <p>โปรดพิมพ์ประโยคคำใบ้อ้อมๆ เพื่อแสดงจุดยืนว่ามีคำศัพท์ตรงกับผู้อื่น (ห้ามพิมพ์คำศัพท์ตรงๆ)</p>
+                        </div>
+
+                        <!-- Easy Mode Image Illustration for reminder -->
+                        <div id="local-desc-image-card" class="easy-image-card">
+                            <div id="local-desc-emoji" class="easy-illustration">✏️</div>
+                            <div class="item-cat-label">หมวดหมู่ของคุณ: <span id="local-desc-category">เครื่องเขียน</span></div>
+                        </div>
+
+                        <div class="local-secret-reminder-card">
+                            <span class="reminder-title">คำศัพท์ลับของคุณ:</span>
+                            <span id="local-secret-word-val" class="neon-text-green font-accent">ดินสอ</span>
+                        </div>
+
+                        <div class="form-group margin-top-md">
+                            <input type="text" id="local-desc-input" placeholder="พิมพ์อธิบายอ้อมๆ (เช่น 'มันทำมาจากไม้มีไส้สีดำไว้ร่างแบบ')..." maxlength="80">
+                        </div>
+
+                        <button id="btn-submit-local-desc" class="cyber-btn primary">
+                            <span>ยืนยันบันทึกข้อมูลคำใบ้</span>
+                        </button>
+                    </div>
+
+                    <!-- TRIVIA QUIZ INTERFACE (Singleplayer or Trivia Mode) -->
+                    <div id="quiz-container" class="phase-panel active">
+                        <!-- Easy mode Picture display in Quiz container -->
+                        <div id="trivia-easy-image-card" class="easy-image-card hidden">
+                            <div id="trivia-easy-emoji" class="easy-illustration">✏️</div>
+                            <div class="item-cat-label">ปริศนาภาพสิ่งของ: <span id="trivia-easy-category">เครื่องเขียน</span></div>
+                        </div>
+
+                        <div class="question-header">
+                            <span class="question-number neon-text-blue" id="quest-label">โจทย์คำถามที่ 1</span>
+                            <h2 id="question-text">สนธิสัญญาเบอร์นี่ เกิดขึ้นในสมัยรัชกาลใด?</h2>
+                        </div>
+
+                        <div class="options-list">
+                            <button class="option-btn" data-key="A">
+                                <span class="option-key">A</span>
+                                <span class="option-content">รัชกาลที่ 3</span>
+                            </button>
+                            <button class="option-btn" data-key="B">
+                                <span class="option-key">B</span>
+                                <span class="option-content">รัชกาลที่ 4</span>
+                            </button>
+                            <button class="option-btn" data-key="C">
+                                <span class="option-key">C</span>
+                                <span class="option-content">รัชกาลที่ 2</span>
+                            </button>
+                            <button class="option-btn" data-key="D">
+                                <span class="option-key">D</span>
+                                <span class="option-content">รัชกาลที่ 5</span>
+                            </button>
+                        </div>
+
+                        <div class="helper-tools">
+                            <!-- Knowledge Pass Hint -->
+                            <div class="knowledge-pass-section">
+                                <button id="btn-knowledge-pass" class="cyber-btn small gold">
+                                    <span class="btn-icon">🎟️</span> ใช้ "บัตรผ่านความรู้" (ดูเนื้อหาวิชา)
+                                </button>
+                                <div id="knowledge-pass-content" class="knowledge-box hidden">
+                                    <h4>💡 คู่มือเนื้อหาบทเรียน:</h4>
+                                    <p id="knowledge-text">รายละเอียดอ้างอิง...</p>
+                                </div>
+                            </div>
+
+                            <!-- Role-Specific Action -->
+                            <div class="role-action-section">
+                                <button id="btn-role-power" class="cyber-btn small neon-blue">
+                                    <span class="btn-icon">⚡</span> เรียกใช้พลังงานของฝ่าย
+                                </button>
+                                <div id="role-power-clue" class="role-clue-box hidden">
+                                    <h4>🔮 คำใบ้เรดาร์บทบาทของคุณ:</h4>
+                                    <p id="role-power-clue-text">คำใบ้สืบความลับ...</p>
+                                </div>
+                            </div>
+
+                            <!-- Disturber Sabotage Actions -->
+                            <div id="sabotage-actions-wrapper" class="sabotage-section hidden">
+                                <div class="sabotage-header neon-text-magenta">🛠️ แผงสั่งการบิดเบือนข้อมูล:</div>
+                                <div class="sabotage-btns">
+                                    <button id="btn-sabotage-hack" class="cyber-btn small red">
+                                        <span>🔋 บล็อกบัตรผ่านความรู้เพื่อน</span>
+                                    </button>
+                                    <button id="btn-sabotage-destroy" class="cyber-btn small red">
+                                        <span>💥 ลบคำตอบถูกต้องของทีม</span>
+                                    </button>
+                                </div>
+                                <div id="sabotage-status-text" class="sabotage-status">ระบบสปายกำลังสแตนด์บาย...</div>
+                            </div>
+                        </div>
+
+                        <!-- Local and Online Waiting actions during learning phase -->
+                        <div id="online-wait-actions-box" class="sabotage-section margin-top-md hidden">
+                            <span class="neon-text-green text-pulse">💾 คำอธิบาย/คำตอบของคุณบันทึกสำเร็จ!</span>
+                            <p class="wait-msg-pulse">กำลังรอให้เพื่อนร่วมชั้นคนอื่นๆ ส่งข้อมูลคำใบ้หรือคำตอบเข้ามาเพื่อเปิดแผงอภิปราย...</p>
+                        </div>
+                    </div>
+
+                    <!-- DEBATE & VOTING PANEL -->
+                    <div id="voting-container" class="phase-panel">
+                        <div class="voting-header">
+                            <span class="neon-text-magenta">ช่วงพิจารณาข้อหาและโหวต</span>
+                            <h2>บอร์ดควบคุมวินัยห้องเรียน (Voting Board)</h2>
+                            <p>เปรียบเทียบข้อมูลที่แต่ละคนแชร์ หรือคำใบ้ความหมายอ้อม เพื่อสืบจับกุมผู้ก่อกวน</p>
+                        </div>
+
+                        <!-- Results summary box -->
+                        <div id="round-results-summary" class="round-summary-box">
+                            <!-- Dynamic round stats -->
+                        </div>
+
+                        <!-- Shared descriptions board (Pass & Play display) -->
+                        <div id="local-descriptions-board" class="local-descriptions-board hidden">
+                            <h3 class="board-title neon-text-blue">📋 สรุปคำอธิบายความหมายอ้อมของทุกคน:</h3>
+                            <div id="local-desc-list" class="desc-cards-grid">
+                                <!-- Dynamic player description cards in Pass & Play / Online -->
+                            </div>
+                        </div>
+
+                        <!-- Player Voting cards -->
+                        <div id="players-vote-grid" class="players-vote-grid">
+                            <!-- Dynamic voter cards -->
+                        </div>
+
+                        <!-- Host control button during online voting/debate transitions -->
+                        <div id="host-phase-controls" class="sabotage-section hidden">
+                            <span class="neon-text-amber font-accent">👑 แผงสิทธิ์โฮสต์ควบคุมช่วงเฟส:</span>
+                            <div class="lobby-actions margin-top-sm">
+                                <button type="button" id="btn-host-trigger-vote" class="cyber-btn small gold">🗳️ สั่งเปิดเฟสลงคะแนนเสียงโหวต</button>
+                            </div>
+                        </div>
+
+                        <!-- Wait overlay for voting sync -->
+                        <div id="online-vote-wait-box" class="sabotage-section margin-top-md hidden">
+                            <span class="neon-text-amber text-pulse font-accent">🗳️ คะแนนโหวตของคุณถูกส่งแล้ว!</span>
+                            <p class="wait-msg-pulse">กำลังรอให้เพื่อนทุกคนโหวตชี้ตัวเป้าหมายครบถ้วน เพื่อประเมินผลโหวต...</p>
+                        </div>
+
+                        <div class="vote-submit-action">
+                            <button id="btn-skip-vote" class="cyber-btn small gray">
+                                <span>ผ่าน (ไม่โหวตใครออก)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Cyber Chat Terminal / Local Multiplayer Logs -->
+                <div class="chat-terminal-panel glass-card">
+                    <div class="terminal-header">
+                        <div class="terminal-dot green"></div>
+                        <div class="terminal-title" id="chat-title-tag">ระบบจำลองห้องสื่อสาร (Cyber Chat Terminal)</div>
+                    </div>
+
+                    <div id="chat-messages" class="chat-messages-container">
+                        <!-- Chat messages -->
+                    </div>
+
+                    <!-- Typing indicator -->
+                    <div id="typing-indicator" class="typing-indicator hidden">
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                        <span id="typing-username">บอทกำลังพิมพ์...</span>
+                    </div>
+
+                    <!-- Chat inputs -->
+                    <div class="chat-input-area" id="chat-input-wrapper">
+                        <div id="cyber-warning" class="cyber-warning-alert hidden">
+                            ⚠️ [ระบบกรอง]: ตรวจพบถ้อยคำที่ไม่เหมาะสม! กรุณาพิมพ์สื่อสารเชิงวิชาการสร้างสรรค์
+                        </div>
+                        <form id="chat-form" class="chat-form-row">
+                            <input type="text" id="chat-input" placeholder="แชร์เบาะแส หรือสอบถามเพื่อน..." autocomplete="off" maxlength="80">
+                            <button type="submit" id="btn-send-message" class="cyber-btn send-btn">
+                                <span>ส่ง</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ASSESSMENT & SCORE RESULTS SCREEN -->
+        <section id="result-screen" class="screen">
+            <header class="game-header">
+                <div id="game-result-title" class="logo-glitch winner-text" data-text="MISSION SUCCESS">MISSION SUCCESS</div>
+                <p id="game-result-subtitle" class="subtitle">ระบบวิเคราะห์ผลคะแนนและประสิทธิภาพการศึกษาปลอดภัยสำเร็จ!</p>
+            </header>
+
+            <div class="result-details-grid">
+                <!-- Group metrics -->
+                <div class="glass-card result-card">
+                    <h2 class="neon-text-blue">📊 รายงานระบบความรู้กลุ่ม (Group Scores)</h2>
+                    <div class="score-row">
+                        <span class="score-label">ระดับคะแนนทีมรวม (Team Score):</span>
+                        <span id="final-team-score" class="score-value font-accent text-glow-blue">200 XP</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="score-label">สปาย/ผู้ก่อกวนที่ถูกกำจัด:</span>
+                        <span id="final-eliminated-mafia" class="score-value font-accent">1 / 1 คน</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="score-label">ความสำเร็จภารกิจ (Bonus):</span>
+                        <span id="final-bonus-score" class="score-value font-accent neon-text-green">+50 XP</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-label">ประสิทธิภาพเซิร์ฟเวอร์ความรู้อนาคต:</div>
+                        <div class="progress-bar-track">
+                            <div id="final-team-progress" class="progress-bar-fill" style="width: 70%"></div>
+                        </div>
+                        <div id="final-team-progress-text" class="progress-percentage font-accent">70%</div>
+                    </div>
+                </div>
+
+                <!-- Personal feedback metrics -->
+                <div class="glass-card result-card">
+                    <h2 class="neon-text-amber">👤 รายงานการพัฒนาผู้เรียน (Individual assessment)</h2>
+                    <div class="player-stat-badge">
+                        <div class="stat-badge-icon" id="final-player-avatar">👨‍🚀</div>
+                        <div>
+                            <h3 id="final-player-name">ผู้บัญชาการเดลต้า</h3>
+                            <p id="final-player-role">บทบาทหลัก: สปายนักแปล</p>
+                        </div>
+                    </div>
+
+                    <div class="score-row">
+                        <span class="score-label">ความสอดคล้องความถูกต้อง (Accuracy):</span>
+                        <span id="final-accuracy-val" class="score-value font-accent">3 / 3 (100%)</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="score-label">ดัชนีมีส่วนร่วมอธิบายคีย์เวิร์ด (Participation):</span>
+                        <span id="final-participation-val" class="score-value font-accent neon-text-blue">90/100</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="score-label">วินัยความปลอดภัยไซเบอร์ (Cybersecurity):</span>
+                        <span id="final-safety-val" class="score-value font-accent neon-text-green">สมบูรณ์ (100%)</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="score-label">คะแนนรวมสะสมผู้เรียน:</span>
+                        <span id="final-personal-score" class="score-value font-accent text-glow-amber">240 XP</span>
+                    </div>
+
+                    <div id="personal-feedback-box" class="feedback-evaluation-box">
+                        <strong>ผลวิเคราะห์การเรียนรู้รายบุคคล:</strong>
+                        <p id="personal-feedback-text">ขอแสดงความยินดี คุณสามารถใช้ทักษะไตร่ตรองคำใบ้ความหมายอ้อม และถกเถียงอย่างสร้างสรรค์ยอดเยี่ยม!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reveal real identities -->
+            <div class="glass-card players-summary-card">
+                <h3 class="neon-text-blue">🔍 บทบาทที่แท้จริงของผู้เรียนและสปายในเซสชัน</h3>
+                <div id="players-reveal-list" class="players-reveal-list">
+                    <!-- Dynamic summary items -->
+                </div>
+            </div>
+
+            <!-- Scoreboard -->
+            <div class="glass-card" style="padding:20px;">
+                <div id="scoreboard-container">
+                    <!-- Scoreboard rendered dynamically -->
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button id="btn-restart-game" class="cyber-btn primary">
+                    <span class="btn-text">สร้างเซสชันห้องเรียนใหม่</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Script loading -->
+    <script src="scenarios.js"></script>
+    <script src="app.js?v=2.0"></script>
+
+    <!-- Confetti Canvas (hidden by default) -->
+    <canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;"></canvas>
+
+    <!-- Screen transition overlay -->
+    <div id="screen-transition-overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,20,0.95);z-index:9998;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+        <div class="logo-glitch neon-text-blue" style="font-size:1.5rem;">🔄 กำลังโหลดภารกิจ...</div>
+        <div style="width:200px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;">
+            <div id="transition-bar" style="height:100%;background:linear-gradient(90deg,#00d4ff,#7b2ff7);border-radius:2px;animation:transition-slide 0.8s ease-in-out infinite alternate;"></div>
+        </div>
+    </div>
+</body>
+</html>
